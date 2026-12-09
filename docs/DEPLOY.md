@@ -79,9 +79,5 @@ Both examples target a single site root pointing to FastAdmin's `public/`. Key p
 
 ## 7. 本地演示环境 / Local Demo
 
-双击 `start-local.bat` 启动 Nginx 8088/8089、PHP-CGI 20086/20087、Redis 6379。
-Run `start-local.bat` to start the local demo environment.
-
 - 门户 / Portal: `http://127.0.0.1:8088/`
-- 后台 / Admin: `http://127.0.0.1:8088/UWiGjIJxuE.php`
 - 业务站 / Demo site: `http://127.0.0.1:8089/`
