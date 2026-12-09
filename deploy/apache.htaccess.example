@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+  Options +FollowSymlinks -Multiviews
+  RewriteEngine On
+
+  # SSO API：/api/xxx -> index.php?s=/ssoapi/xxx
+  RewriteRule ^api/(.*)$ index.php?s=/ssoapi/$1 [QSA,L]
+
+  # FastAdmin 后台：/admin/xxx -> admin.php?s=/xxx
+  # 若后台入口文件名不同，请替换 admin.php
+  RewriteRule ^admin/(.*)$ admin.php?s=/$1 [QSA,L]
+
+  # 前端 SPA 路由回退
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)$ index.html [QSA,L]
+</IfModule>

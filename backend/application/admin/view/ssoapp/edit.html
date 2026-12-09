@@ -1,0 +1,37 @@
+<div class="panel panel-default">
+    <div class="panel-heading"><h3 class="panel-title">编辑站点 #{$row.id}</h3></div>
+    <div class="panel-body">
+        <form method="post" action="{:url('edit')}?ids={$row.id}" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-2 control-label">站点名称</label>
+                <div class="col-sm-6"><input type="text" name="name" class="form-control" value="{$row.name}" required></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">应用标识</label>
+                <div class="col-sm-6"><input type="text" class="form-control" value="{$row.app_id}" readonly></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">回调地址</label>
+                <div class="col-sm-6"><textarea name="callback_urls" class="form-control" rows="4" required>{$row.callback_urls}</textarea></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">登出通知地址</label>
+                <div class="col-sm-6"><input type="text" name="logout_url" class="form-control" value="{$row.logout_url}"></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">状态</label>
+                <div class="col-sm-6">
+                    <label><input type="checkbox" name="status" value="1" {if $row.status == 1}checked{/if}> 启用</label>
+                    &nbsp;&nbsp;
+                    <label><input type="checkbox" name="rotate_secret" value="1"> 轮换密钥</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-6">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <a href="{:url('index')}" class="btn btn-default">返回</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

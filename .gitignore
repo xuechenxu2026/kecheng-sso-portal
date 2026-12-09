@@ -1,0 +1,29 @@
+# 依赖与构建产物
+node_modules/
+vendor/
+dist/
+deploy/build/
+*.zip
+
+# 本地环境配置与密钥
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# 运行时数据
+runtime/
+data/
+*.log
+*.sqlite
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+package-lock.json
+_manifest.txt
+_batches/
+tests/result.json

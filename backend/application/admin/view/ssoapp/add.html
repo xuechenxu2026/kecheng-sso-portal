@@ -1,0 +1,39 @@
+<div class="panel panel-default">
+    <div class="panel-heading"><h3 class="panel-title">新增接入站点</h3></div>
+    <div class="panel-body">
+        <form method="post" action="{:url('add')}" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-2 control-label">站点名称</label>
+                <div class="col-sm-6"><input type="text" name="name" class="form-control" required></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">应用标识</label>
+                <div class="col-sm-6"><input type="text" name="app_id" class="form-control" required placeholder="例如 my_site"></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">应用密钥</label>
+                <div class="col-sm-6">
+                    <input type="text" name="app_secret" class="form-control" placeholder="留空则自动生成">
+                    <span class="help-block">密钥只在服务端使用，请勿提交到前端代码。</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">回调地址</label>
+                <div class="col-sm-6">
+                    <textarea name="callback_urls" class="form-control" rows="4" required placeholder="每行一个地址，需精确匹配"></textarea>
+                    <span class="help-block">例如：https://site.example.com/sso/callback</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">登出通知地址</label>
+                <div class="col-sm-6"><input type="text" name="logout_url" class="form-control" placeholder="https://site.example.com/sso/logout"></div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-6">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <a href="{:url('index')}" class="btn btn-default">返回</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

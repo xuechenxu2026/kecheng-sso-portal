@@ -1,0 +1,77 @@
+<div class="panel panel-default">
+    <div class="panel-heading"><h3 class="panel-title">邮件设置</h3></div>
+    <div class="panel-body">
+        <form id="ssosetting-form" class="form-horizontal" style="max-width:680px;">
+            {volist name="list" id="item"}
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{$item.title}</label>
+                <div class="col-sm-9">
+                    {if $item.type == 'password'}
+                    <input type="password" class="form-control" name="{$item.name}" value="{if $item.value}******{/if}" autocomplete="new-password" placeholder="留空表示不修改">
+                    {elseif $item.type == 'select'}
+                    <select class="form-control" name="{$item.name}">
+                        <option value="ssl" {if $item.value == 'ssl'}selected{/if}>SSL（465）</option>
+                        <option value="tls" {if $item.value == 'tls'}selected{/if}>TLS（587）</option>
+                        <option value="" {if $item.value == ''}selected{/if}>无</option>
+                    </select>
+                    {elseif $item.type == 'number'}
+                    <input type="number" class="form-control" name="{$item.name}" value="{$item.value}">
+                    {else/}
+                    <input type="text" class="form-control" name="{$item.name}" value="{$item.value}">
+                    {/if}
+                </div>
+            </div>
+            {/volist}
+            <div class="form-group">
+                <label class="col-sm-3 control-label">测试收件邮箱</label>
+                <div class="col-sm-9">
+                    <input type="email" id="test-email" class="form-control" placeholder="留空则发送到邮箱账号">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-3 col-sm-9">
+                    <button type="button" id="btn-save" class="btn btn-primary">保存</button>
+                    <button type="button" id="btn-test" class="btn btn-info">发送测试邮件</button>
+                    <span id="sso-mail-tip" style="margin-left:10px;color:#8a94a6;"></span>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+(function () {
+    var form = document.getElementById('ssosetting-form');
+    var tip = document.getElementById('sso-mail-tip');
+    function post(url, data, cb) {
+        var body = [];
+        for (var k in data) { if (data.hasOwnProperty(k)) body.push(encodeURIComponent(k) + '=' + encodeURIComponent(data[k])); }
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', url, true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                try { cb(JSON.parse(xhr.responseText)); } catch (e) { tip.textContent = '响应解析失败'; }
+            }
+        };
+        xhr.send(body.join('&'));
+    }
+    function formData() {
+        var data = {};
+        var els = form.querySelectorAll('input[name],select[name]');
+        for (var i = 0; i < els.length; i++) data[els[i].name] = els[i].value;
+        return data;
+    }
+    function notify(ret) {
+        tip.textContent = ret.msg || '';
+        if (window.layer && layer.msg) layer.msg(ret.msg, {icon: ret.code === 1 ? 1 : 5});
+    }
+    document.getElementById('btn-save').onclick = function () {
+        post('{:url("save")}', formData(), notify);
+    };
+    document.getElementById('btn-test').onclick = function () {
+        tip.textContent = '正在发送...';
+        post('{:url("test")}', {email: document.getElementById('test-email').value}, notify);
+    };
+})();
+</script>

@@ -1,0 +1,35 @@
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3 class="panel-title">接入站点</h3>
+    </div>
+    <div class="panel-body">
+        <form class="form-inline" method="get" action="{:url('index')}" style="margin-bottom:14px;">
+            <input type="text" class="form-control" name="keyword" value="{$keyword}" placeholder="站点名称或应用标识">
+            <button type="submit" class="btn btn-primary">搜索</button>
+            <a href="{:url('add')}" class="btn btn-success">新增站点</a>
+        </form>
+        <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+                <th>ID</th><th>站点名称</th><th>app_id</th><th>回调地址</th><th>状态</th><th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {volist name="list" id="vo"}
+            <tr>
+                <td>{$vo.id}</td>
+                <td>{$vo.name}</td>
+                <td>{$vo.app_id}</td>
+                <td style="word-break:break-all;">{$vo.callback_urls}</td>
+                <td>{if $vo.status == 1}启用{else/}停用{/if}</td>
+                <td>
+                    <a href="{:url('edit')}?ids={$vo.id}" class="btn btn-xs btn-info">编辑</a>
+                    <a href="{:url('del')}?ids={$vo.id}" class="btn btn-xs btn-danger" onclick="return confirm('确认停用该站点？');">停用</a>
+                </td>
+            </tr>
+            {/volist}
+            </tbody>
+        </table>
+        {:$list->render()}
+    </div>
+</div>

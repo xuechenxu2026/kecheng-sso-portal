@@ -1,0 +1,32 @@
+<div class="panel panel-default">
+    <div class="panel-heading"><h3 class="panel-title">登录日志</h3></div>
+    <div class="panel-body">
+        <form class="form-inline" method="get" action="{:url('index')}" style="margin-bottom:14px;">
+            <input type="text" class="form-control" name="keyword" value="{$keyword}" placeholder="账号">
+            <input type="text" class="form-control" name="app_id" value="{$app_id}" placeholder="应用标识">
+            <select class="form-control" name="result">
+                <option value="">全部结果</option>
+                <option value="1" {if $result === '1'}selected{/if}>成功</option>
+                <option value="0" {if $result === '0'}selected{/if}>失败</option>
+            </select>
+            <button type="submit" class="btn btn-primary">筛选</button>
+        </form>
+        <table class="table table-bordered table-striped">
+            <thead><tr><th>ID</th><th>时间</th><th>账号</th><th>应用</th><th>IP</th><th>结果</th><th>原因</th></tr></thead>
+            <tbody>
+            {volist name="list" id="vo"}
+            <tr>
+                <td>{$vo.id}</td>
+                <td>{$vo.createtime ? date('Y-m-d H:i:s', $vo.createtime) : '-'}</td>
+                <td>{$vo.username}</td>
+                <td>{$vo.app_id}</td>
+                <td>{$vo.ip}</td>
+                <td>{if $vo.result == 1}<span class="text-success">成功</span>{else/}<span class="text-danger">失败</span>{/if}</td>
+                <td>{$vo.reason}</td>
+            </tr>
+            {/volist}
+            </tbody>
+        </table>
+        {:$list->render()}
+    </div>
+</div>
