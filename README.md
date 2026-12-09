@@ -71,9 +71,6 @@ The portal and business sites may use **different domains**. Sites communicate w
 | `tests/test_forgot_password.php` / `test_forgot_ui.py` | 账号或邮箱找回密码端到端 / Password recovery end-to-end |
 | `tests/test_user_rules.php` | 密码规则、邮箱唯一、后台配置与用户管理 / Password rules, email uniqueness, admin config and users |
 
-本地演示环境可通过 `start-local.bat` 启动（Nginx 8088/8089，两个 PHP-CGI 20086/20087，Redis 6379）。
-The local demo environment can be started with `start-local.bat`.
-
 ---
 
 ## 五、联系方式 / Contact
