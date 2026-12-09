@@ -99,7 +99,7 @@ Add standard project headers to custom code files; provide a master document and
 
 **实现 / Implementation**
 - 为 36 个核心代码文件添加文件头注释：Project（项目名 + 中英文件职责）、Author、QQ。
-- 重写 `README.md` 为中英双语总文档，含架构、功能、自研文件清单、快速开始与测试。
+- 重写 `README.md` 为中英双语总文档，含架构、功能、快速开始与测试。
 - 新增本开发日志 `DEVELOPMENT_LOG.md`。
 - 完善 `docs/API.md`、`docs/DEPLOY.md`、`database/redis.md` 为中英双语。
 
