@@ -4,9 +4,95 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>科城信息统一登录门户</title>
+    <style>
+      /* 首屏骨架屏：JS 加载期间占位，React 挂载后移除，避免白屏 */
+      #boot-skeleton {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: 55fr 45fr;
+        align-items: center;
+        background-color: #f2f7ff;
+        background-image: url('/login-bg-desktop.png');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+      }
+      #boot-skeleton .bs-brand { padding: 48px clamp(40px, 6vw, 96px); max-width: 760px; }
+      #boot-skeleton .bs-form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px clamp(24px, 5vw, 88px);
+      }
+      #boot-skeleton .bs-card {
+        width: 420px;
+        max-width: 100%;
+        background: #fff;
+        border-radius: 18px;
+        padding: 32px 32px 26px;
+        box-shadow: 0 20px 52px rgba(22, 75, 138, 0.13), 0 2px 8px rgba(31, 41, 55, 0.04);
+      }
+      #boot-skeleton .bs-line {
+        border-radius: 8px;
+        background: linear-gradient(90deg, #eef2f8 25%, #f7f9fc 37%, #eef2f8 63%);
+        background-size: 400% 100%;
+        animation: bs-shimmer 1.4s ease infinite;
+      }
+      #boot-skeleton .bs-title { height: 28px; width: 56%; margin-bottom: 10px; }
+      #boot-skeleton .bs-sub { height: 14px; width: 76%; margin-bottom: 28px; }
+      #boot-skeleton .bs-label { height: 14px; width: 28%; margin-bottom: 9px; }
+      #boot-skeleton .bs-input { height: 48px; margin-bottom: 22px; }
+      #boot-skeleton .bs-btn { height: 46px; border-radius: 10px; margin-top: 6px; }
+      #boot-skeleton .bs-hero { height: 40px; width: 78%; margin-bottom: 18px; }
+      #boot-skeleton .bs-hero-sub { height: 16px; width: 90%; margin-bottom: 12px; }
+      #boot-skeleton .bs-feature { height: 56px; margin-top: 18px; max-width: 520px; }
+      @keyframes bs-shimmer {
+        0% { background-position: 100% 50%; }
+        100% { background-position: 0 50%; }
+      }
+      @media (max-width: 900px) {
+        #boot-skeleton {
+          grid-template-columns: 1fr;
+          align-content: start;
+          background-image: url('/login-bg-mobile.png');
+          background-position: center top;
+        }
+        #boot-skeleton .bs-brand { display: none; }
+        #boot-skeleton .bs-form { padding: 20px 16px calc(28px + env(safe-area-inset-bottom)); }
+        #boot-skeleton .bs-card { width: 100%; padding: 24px 20px 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-skeleton .bs-line { animation: none; }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot-skeleton" aria-hidden="true">
+      <div class="bs-brand">
+        <div class="bs-line bs-hero"></div>
+        <div class="bs-line bs-hero-sub"></div>
+        <div class="bs-line bs-hero-sub" style="width: 70%"></div>
+        <div class="bs-line bs-feature"></div>
+        <div class="bs-line bs-feature"></div>
+        <div class="bs-line bs-feature"></div>
+      </div>
+      <div class="bs-form">
+        <div class="bs-card">
+          <div class="bs-line bs-title"></div>
+          <div class="bs-line bs-sub"></div>
+          <div class="bs-line bs-label"></div>
+          <div class="bs-line bs-input"></div>
+          <div class="bs-line bs-label"></div>
+          <div class="bs-line bs-input"></div>
+          <div class="bs-line bs-btn"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

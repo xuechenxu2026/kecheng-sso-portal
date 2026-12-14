@@ -5,10 +5,11 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Button, Checkbox, Form, Input, Spin, message } from 'antd';
+import { Alert, Button, Checkbox, Form, Input, message } from 'antd';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
 import RegisterLayout from '../components/RegisterLayout';
+import PageSkeleton from '../components/PageSkeleton';
 import { oauthApi } from '../api';
 import { getAuthParams, withAuthParams } from '../utils/params';
 
@@ -86,7 +87,9 @@ export default function Login() {
         </span>
       }
     >
-      <Spin spinning={checking}>
+      <div style={{ position: 'relative' }}>
+        {/* 表单始终渲染，骨架以遮罩覆盖，避免测试/密码管理器因节点缺失而失效 */}
+        <div style={checking ? { visibility: 'hidden' } : undefined}>
         {error ? <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} /> : null}
         {!auth.app_id ? (
           <Alert type="info" message="独立登录模式：请从业务站点发起登录以完成单点登录授权。" showIcon style={{ marginBottom: 16 }} />
@@ -105,7 +108,13 @@ export default function Login() {
             登录
           </Button>
         </Form>
-      </Spin>
+        </div>
+        {checking ? (
+          <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
+            <PageSkeleton rows={2} />
+          </div>
+        ) : null}
+      </div>
     </RegisterLayout>
   );
 }

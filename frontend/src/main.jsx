@@ -25,3 +25,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </ConfigProvider>
   </React.StrictMode>
 );
+
+// React 首帧渲染完成后淡出并移除首屏骨架屏，避免白屏与闪烁
+const bootSkeleton = document.getElementById('boot-skeleton');
+if (bootSkeleton) {
+  bootSkeleton.style.transition = 'opacity 0.25s ease';
+  bootSkeleton.style.opacity = '0';
+  window.setTimeout(() => bootSkeleton.remove(), 260);
+}

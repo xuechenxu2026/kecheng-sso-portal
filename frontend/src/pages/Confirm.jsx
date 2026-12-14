@@ -5,7 +5,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Button, Spin } from 'antd';
+import { Alert, Button } from 'antd';
 import {
   CheckCircleFilled,
   CloudOutlined,
@@ -14,6 +14,7 @@ import {
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import ConfirmLayout from '../components/ConfirmLayout';
+import PageSkeleton from '../components/PageSkeleton';
 import { oauthApi } from '../api';
 import { getAuthParams, withAuthParams } from '../utils/params';
 
@@ -146,7 +147,10 @@ export default function Confirm() {
       title="确认登录"
       subtitle="请确认是否使用以下账号访问业务系统"
     >
-      <Spin spinning={loading}>
+      {loading ? (
+        <PageSkeleton rows={2} />
+      ) : (
+        <>
         {!auth.app_id || !auth.redirect_uri ? (
           <Alert
             type="info"
@@ -286,7 +290,8 @@ export default function Confirm() {
             </div>
           </>
         ) : null}
-      </Spin>
+        </>
+      )}
     </ConfirmLayout>
   );
 }

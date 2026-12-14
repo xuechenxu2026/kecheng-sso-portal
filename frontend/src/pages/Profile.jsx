@@ -5,10 +5,11 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { Avatar, Button, Card, Descriptions, Divider, Form, Input, Space, Spin, message } from 'antd';
+import { Avatar, Button, Card, Descriptions, Divider, Form, Input, Space, message } from 'antd';
 import { createStyles } from 'antd-style';
 import { useNavigate } from 'react-router-dom';
 import BrandLockup from '../components/BrandLockup';
+import PageSkeleton from '../components/PageSkeleton';
 import { oauthApi, userApi } from '../api';
 
 const useStyles = createStyles(({ css }) => ({
@@ -98,8 +99,11 @@ export default function Profile() {
     <div className={styles.page}>
       <div className={styles.container}>
         <BrandLockup />
-        <Spin spinning={loading}>
           <Card className={styles.card} title="个人中心" extra={<Button danger onClick={logout}>退出登录</Button>}>
+            {loading ? (
+              <PageSkeleton rows={4} />
+            ) : (
+              <>
             {user ? (
               <Descriptions column={{ xs: 1, sm: 2 }} bordered size="small">
                 <Descriptions.Item label="头像"><Avatar src={user.avatar || undefined}>{user.username.slice(0, 1).toUpperCase()}</Avatar></Descriptions.Item>
@@ -136,8 +140,9 @@ export default function Profile() {
                 <Button htmlType="submit">修改密码</Button>
               </Space>
             </Form>
+              </>
+            )}
           </Card>
-        </Spin>
       </div>
     </div>
   );
